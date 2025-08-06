@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Conversor de Moedas</title>
+</head>
+
+<body>
+    <!-- Container principal da aplicação -->
+    <div class="container">
+        <h1>Conversor de Moedas</h1>
+
+        <!-- Formulário de conversão -->
+        <form class="converter-form" id="converterForm">
+
+            <!-- Primeira linha: valor de entrada e moeda origem -->
+            <div class="currency-row">
+
+                <!-- Campo para inserir o valor -->
+                <div class="currency-input">
+                    <label for="amount">Valor</label> <!-- Texto descritivo do campo -->
+
+                    <!-- Input numérico com validações -->
+                    <input type="number" id="amount" placeholder="Digite o valor" step="0.1" min="0" required>
+                    <!-- 
+                        required: obriga o preenchimento do campo
+                        step="0.1": permite valores decimais com 1 casa
+                        min="0": impede valores negativos
+                    -->
+                </div>
+
+                <!-- Menu de seleção da moeda de origem -->
+                <div class="currency-select">
+                    <label for="fromCurrency">De</label> <!-- Legenda do seletor -->
+                    <select id="fromCurrency" required>
+                        <!-- 
+                            required: força a seleção de uma opção
+                            selected: define a opção padrão selecionada
+                        -->
+                        <option value="USD">USD - Dólar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="BRL" selected>BRL - Real</option>
+                        <option value="GBP">GBP - Libra</option>
+                        <option value="JPY">JPY - Iene</option>
+                        <option value="CAD">CAD - Dólar Canadense</option>
+                        <option value="AUD">AUD - Dólar Australiano</option>
+                        <option value="CHF">CHF - Franco Suíço</option>
+                        <option value="CNY">CNY - Yuan</option>
+                        <option value="ARS">ARS - Peso Argentino</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Segunda seção: resultado e moeda de destino -->
+            <div class="currency-row">
+
+                <!-- Campo para exibição do resultado -->
+                <div class="currency-input">
+                    <label for="convertedAmount">Resultado</label>
+                    <input type="text" readonly id="convertedAmount" placeholder="Valor Convertido">
+                    <!-- 
+                        readonly: impede a edição manual do campo
+                        (o valor só pode ser alterado via JavaScript) 
+                    -->
+                </div>
+
+                <!-- Menu de seleção da moeda de destino -->
+                <div class="currency-select">
+                    <label for="toCurrency">Para</label>
+                    <select id="toCurrency" required>
+                        <option value="USD" selected>USD - Dólar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="BRL">BRL - Real</option>
+                        <option value="GBP">GBP - Libra</option>
+                        <option value="JPY">JPY - Iene</option>
+                        <option value="CAD">CAD - Dólar Canadense</option>
+                        <option value="AUD">AUD - Dólar Australiano</option>
+                        <option value="CHF">CHF - Franco Suíço</option>
+                        <option value="CNY">CNY - Yuan</option>
+                        <option value="ARS">ARS - Peso Argentino</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Botão de ação principal -->
+            <button type="submit" class="converter-btn" id="converterBtn">
+                💰 Converter Moeda
+            </button>
+        </form>
+
+        <!-- Indicador de carregamento (inicialmente oculto) -->
+        <div class="loading">
+            <div class="spinner"></div> <!-- Elemento que o CSS transforma em um círculo giratório (spinner). -->
+            <p>Buscando cotação...</p> <!-- Texto que aparece junto com a animação -->
+        </div>
+
+        <!-- Div vazia que o JavaScript usará para exibir o resultado final -->
+        <div class="result"></div>
+
+        <!-- Div vazia que o JavaScript usará para exibir mensagens de erro -->
+        <div class="error"></div>
+
+        <!-- Informação complementar -->
+        <div class="info">
+            <p>💡 Taxas atualizadas em tempo real</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

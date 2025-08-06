@@ -1,0 +1,167 @@
+/* Reset básico para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos do body da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Container principal do conversor */
+.container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* Estilo do título principal */
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+/* Formulário de conversão */
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Linha de moeda (valor + seleção) */
+.currency-row {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+}
+
+/* Container do input de valor */
+.currency-input {
+    flex: 2; /* Ocupa 2 partes do espaço disponível */
+}
+
+/* Container do select de moeda */
+.currency-select {
+    flex: 1; /* Ocupa 1 parte do espaço disponível */
+}
+
+/* Estilos para inputs e selects */
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    background: #f8f9fa;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease; /* Transição suave para hover/focus */
+}
+
+/* Estilo para quando o input ou select estiver focado (selecionado pelo usuário) */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px); /* Levanta levemente o elemento */
+}
+
+/* Estilos para labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* Botão de conversão */
+.converter-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Efeito hover do botão */
+.converter-btn:hover {
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px); /* Efeito de levantar */
+}
+
+/* Container do loading (inicialmente oculto) */
+.loading {
+    margin-top: 20px;
+    display: none;
+}
+
+/* Animação de loading (spinner) */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    height: 30px;
+    width: 30px;
+    margin: 0 auto;
+    animation: spin 1s linear infinite; /* Aplica animação */
+}
+
+/* Animação de rotação do spinner */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg); /* Começa em 0 graus */
+    }
+
+    100% {
+        transform: rotate(360deg); /* Termina em 360 graus */
+    }
+}
+
+/* Container de informações adicionais */
+.info {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #6d6c6c;
+}
+
+/* Estilo do resultado da conversão */
+.result {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    padding: 20px;
+    margin-top: 30px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    display: none; /* Inicialmente invisível */
+}
+
+/* Estilo da mensagem de erro */
+.error {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    color: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 20px;
+    display: none; /* Inicialmente invisível */
+}
